@@ -50,3 +50,5 @@ As part of this exercise, you have to:
 1. Create a public repository in your personal Github workspace and perform a successful scan for a docker image in your ghcr.io image registry. Build a docker image that will be different than what others choose (ideally a personal project) since we will be using Dockerfile contents to detect copy-paste issues from others :)
 1. Commit in this repo a `successful_run.txt` file (again in the top-level folder of the repo) that includes the URL of your GitHub action successfully running on a docker image and identifying vulnerabilities. For example, ethan42 can use "https://github.com/ethan42/sbom-sca-scanner/actions/runs/22440636796" as the URL for a successful run on the image [ghcr.io/ethan42/sbom-sca-scanner:latest](https://github.com/ethan42/sbom-sca-scanner/pkgs/container/sbom-sca-scanner).
 
+## Full Writeup
+Click here to read the full report: [writeup.md](./writeup.md)  
