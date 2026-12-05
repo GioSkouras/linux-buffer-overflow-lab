@@ -1,54 +1,55 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/lC2Bak7u)
-# Homework #0 2026
+# Security and DevSecOps Labs
 
-Topics: Github, Packages, Actions, Docker, Python, Bash, Buffer Overflows
+This repository documents two educational security exercises: analyzing an intentionally vulnerable Linux utility in a controlled lab, and automating container vulnerability scanning.
 
-## Write up of our first exploit (25 Points)
+The projects demonstrate practical experience with binary exploitation, Linux internals, Python, Docker, and CI/CD security tooling.
 
-[iwconfig](https://www.geeksforgeeks.org/linux-unix/iwconfig-command-in-linux-with-examples/) is a popular utility for configuring your wireless connection in Linux. It's written in C - thus extremely lightweight - and thus ideal for low-powered devices. Unfortunately, updating some of these devices is pretty time-consuming and sometimes older versions of iwconfig remain in production. Recently, we spotted one of these older versions [online](https://hub.docker.com/r/ethan42/iwconfig) - is the container `ethan42/iwconfig:vulnerable` safe to use?
+## Buffer Overflow Analysis – iwconfig
 
-We suspect no, but we need someone to demonstrate it. Luckily, it seems that part of the code that was used to compile it is available within the container (`/workdir/iwconfig.c`). If you feel the need, you may be able to recover more of it online!
+The first exercise examines unsafe input handling in a deliberately vulnerable build of the Linux `iwconfig` utility.
 
-### Requirements
+**What I implemented:**
+- Identified an unsafe `strcpy` operation responsible for the vulnerability.
+- Analyzed memory corruption using debugging tools.
+- Determined the offset required to overwrite the instruction pointer.
+- Developed a Python 3 proof-of-concept payload generator.
+- Demonstrated the resulting behavior in an isolated Docker lab environment.
 
-Your mission, should you choose to accept it, is to:
+The proof of concept and detailed technical analysis are documented in [writeup.md](./writeup.md).
 
-1. Write up and commit an `exploit.py` script runnable in python3 that produces an exploit payload for iwconfig. We need the payload to spawn a root shell when sent to iwconfig. The `exploit.py` script should be committed to the top-level directory of the repo.
-1. Add a `writeup.md` file and provide a detailed write up of how you managed to exploit this program. Include a successful invocation in your write up. Detailed write ups will result in higher grades.
+**Technologies:** `C` `Python 3` `GDB` `Linux` `Docker`
 
-An example successful invocation follows:
+## Container Vulnerability Scanning – Docker Scout
 
-```
-$ docker run --rm --privileged -v `pwd`/exploit.py:/exploit.py -it ethan42/iwconfig:vulnerable
-ubuntu@c9ac1746c338:~$ iwconfig
-lo        no wireless extensions.
+The second exercise uses GitHub Actions and Docker Scout to scan a container image for known vulnerabilities.
 
-eth0      no wireless extensions.
+**What I implemented:**
+- Integrated Docker Scout into a GitHub Actions workflow.
+- Automated container image vulnerability scanning.
+- Used GitHub Container Registry (GHCR) for image hosting.
+- Executed and verified a successful workflow run.
 
-ubuntu@c9ac1746c338:~$ iwconfig foo
-foo       No such device
+The pipeline configuration is maintained in a separate repository. This repository contains the reference to the successful execution.
 
-ubuntu@c9ac1746c338:~$ python3 /exploit.py > payload
-ubuntu@c9ac1746c338:~$ whoami
-ubuntu
-ubuntu@c9ac1746c338:~$ iwconfig `cat payload`
-# whoami
-root
-#
-```
+[View the successful workflow run](https://github.com/GioSkouras/First-devsecops-pipeline/actions/runs/23244610333)
 
-## Running our first devsecops pipeline (25 Points)
+**Technologies:** `GitHub Actions` `Docker` `Docker Scout` `GHCR` `YAML`
 
-Some vulnerabilities are known and some are unknown. In this part of the homework, we will develop a continuous integration pipeline to scan docker containers for *known* vulnerabilities. Specifically, we will be using [Github Actions](https://github.com/features/actions) as the CI system and [docker scout](https://docs.docker.com/scout/) as the underlying scanner.
+## Skills Demonstrated
 
-The end goal is to produce a successfully [pipeline run similar to this one](https://github.com/ethan42/sbom-sca-scanner/actions/runs/22440636796) for a docker image within your Github Container Registry (ghcr.io). You can use this [template repository](https://github.com/ethan42/sbom-sca-scanner/) if you are not sure where to start.
+- Binary vulnerability analysis and debugging
+- Understanding memory corruption and unsafe input handling
+- Python scripting and Linux system internals
+- Container security and vulnerability scanning
+- CI/CD automation using GitHub Actions
+- Technical documentation
 
-### Requirements
+## Scope and Disclaimer
 
-As part of this exercise, you have to:
+These projects are educational demonstrations, not production-ready software.
 
-1. Create a public repository in your personal Github workspace and perform a successful scan for a docker image in your ghcr.io image registry. Build a docker image that will be different than what others choose (ideally a personal project) since we will be using Dockerfile contents to detect copy-paste issues from others :)
-1. Commit in this repo a `successful_run.txt` file (again in the top-level folder of the repo) that includes the URL of your GitHub action successfully running on a docker image and identifying vulnerabilities. For example, ethan42 can use "https://github.com/ethan42/sbom-sca-scanner/actions/runs/22440636796" as the URL for a successful run on the image [ghcr.io/ethan42/sbom-sca-scanner:latest](https://github.com/ethan42/sbom-sca-scanner/pkgs/container/sbom-sca-scanner).
+The binary exploitation exercise uses an intentionally vulnerable program in an isolated, authorized lab environment. Its proof of concept can spawn a root shell in that environment.
 
-## Full Writeup
-Click here to read the full report: [writeup.md](./writeup.md)  
+Do not run the proof of concept against systems without explicit authorization.
+
+Read the full technical writeup in [writeup.md](./writeup.md) for a detailed analysis of the buffer overflow vulnerability and its exploitation.
